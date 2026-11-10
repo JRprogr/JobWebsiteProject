@@ -50,12 +50,18 @@ async function positions(company: Company): Promise<Position[]> {
   return [...byId.values()];
 }
 
-// "Havant, GBR" -> [{ city: "Havant", country: "GB" }]; keeps only European entries
+// Northrop writes "Country-City" ("United Kingdom-Harrogate", "Germany-Weeze"); the country names of Europe, lower case, to ISO-2
+const EUROPE_BY_NAME = new Map(Object.values(EUROPE_ISO3).map((iso) => [countryName(iso).toLowerCase(), iso]));
+
+// "Havant, GBR" or "United Kingdom-Harrogate" -> [{ city, country: "GB" }]; keeps only European entries
 function european(p: Position): { city: string; country: string }[] {
   return (p.locations ?? []).flatMap((l) => {
     const m = /^(.*?),?\s*([A-Z]{3})$/.exec(l.trim());
     const country = m ? EUROPE_ISO3[m[2]] : undefined;
-    return m && country ? [{ city: m[1].trim(), country }] : [];
+    if (m && country) return [{ city: m[1].trim(), country }];
+    const named = /^([^-]+)-(.*)$/.exec(l.trim());
+    const iso = named ? EUROPE_BY_NAME.get(named[1].trim().toLowerCase()) : undefined;
+    return named && iso ? [{ city: named[2].split("-").pop()?.trim() ?? "", country: iso }] : [];
   });
 }
 

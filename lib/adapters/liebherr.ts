@@ -1,7 +1,8 @@
 import { mapPool, sleep } from "../pool.ts";
+import { parseLocation } from "../location.ts";
 import { decodeEntities, extractElement, htmlToText } from "../text.ts";
 import type { Adapter, Company, DetailFetcher, NormalizedJob } from "../types.ts";
-import { configString, defaultCountry, getJson, getText, isEvergreen } from "./http.ts";
+import { configString, getJson, getText, isEvergreen } from "./http.ts";
 
 // Liebherr Group's own job-listing platform (liebherr.com/.../careers/job-vacancies-...). One shared, worldwide listing
 // across all 13 Liebherr divisions and every "Liebherr-<X>" legal entity; source_config narrows it down:
@@ -18,21 +19,23 @@ const BASE = "https://www.liebherr.com";
 const PAGE_SIZE = 10;
 const MAX_PAGES = 60;
 
-type Cfg = { divisionId: string; companyPrefix: string; detailPageId: string };
+type Cfg = { divisionId: string; companyPrefix: string; detailPageId: string; entityCountries: [string, string][] };
 
 function cfg(company: Pick<Company, "slug" | "source_config">): Cfg {
   const c = company.source_config;
+  const map = (c.entity_countries ?? {}) as Record<string, string>;
   return {
     divisionId: configString(c, "division_id", company.slug),
     companyPrefix: configString(c, "company_prefix", company.slug),
     detailPageId: configString(c, "detail_page_id", company.slug),
+    entityCountries: Object.entries(map).map(([fragment, iso]): [string, string] => [fragment.toLowerCase(), iso]),
   };
 }
 
 type ListJob = { jobId: string; jobDetailPageUrl: string; title: string; city?: { label?: string }; company?: { name?: string }; workArea?: { label?: string } };
 type ListResponse = { jobs: ListJob[]; total: number };
 
-type Row = { id: string; url: string; title: string; city: string | null; department: string | null };
+type Row = { id: string; url: string; title: string; city: string | null; department: string | null; entity: string };
 
 async function listAll(k: Cfg): Promise<Row[]> {
   const rows: Row[] = [];
@@ -46,7 +49,7 @@ async function listAll(k: Cfg): Promise<Row[]> {
       const name = (j.company?.name ?? "").replace("-", " ");
       if (!name.startsWith(k.companyPrefix.replace("-", " "))) continue;
       if (isEvergreen(j.title)) continue;
-      rows.push({ id: j.jobId, url: `${BASE}${j.jobDetailPageUrl}`, title: decodeEntities(j.title), city: j.city?.label ?? null, department: j.workArea?.label ?? null });
+      rows.push({ id: j.jobId, url: `${BASE}${j.jobDetailPageUrl}`, title: decodeEntities(j.title), city: j.city?.label ?? null, department: j.workArea?.label ?? null, entity: j.company?.name ?? "" });
     }
     if (json.jobs.length < PAGE_SIZE) break;
     await sleep(80);
@@ -61,7 +64,9 @@ const COUNTRY_LABELS: Record<string, string> = { deutschland: "DE", germany: "DE
 async function detail(url: string): Promise<{ text: string | null; country: string | null }> {
   const html = await getText(url);
   const countryRaw = /data-testid="jdp-infobox-detail-country">([^<]+)</.exec(html)?.[1];
-  const country = countryRaw ? (COUNTRY_LABELS[countryRaw.trim().toLowerCase()] ?? null) : null;
+  const label = countryRaw ? decodeEntities(countryRaw).trim() : "";
+  // the few non-English spellings first, then the shared location parser (English names, native names it knows)
+  const country = label ? (COUNTRY_LABELS[label.toLowerCase()] ?? parseLocation(label).country) : null;
   const el = extractElement(html, 'data-testid="jdp-section"');
   const text = el ? htmlToText(el.replace(/<(script|style|nav|header|footer)\b[\s\S]*?<\/\1>/gi, "")) : null;
   return { text, country };
@@ -71,7 +76,6 @@ export const liebherrDetail: DetailFetcher = async (_company, job) => (await det
 
 export const liebherr: Adapter = async (company, ctx) => {
   const k = cfg(company);
-  const hint = defaultCountry(company.source_config);
   const rows = await listAll(k);
 
   const targets = rows.filter((r) => !ctx.known.has(r.id)).slice(0, ctx.backfill ? 300 : 30);
@@ -98,7 +102,10 @@ export const liebherr: Adapter = async (company, ctx) => {
       salary_max: null,
       salary_currency: null,
       posted_at: null,
-      country_hint: d?.country ?? hint,
+      // No default country: the division spans Germany, France, Brazil... so a posting must not be labelled with the HQ's country. The
+      // posting's own country field wins; before its page is read (30 per run) the legal entity names the country (config
+      // `entity_countries`, e.g. "Toulouse SAS" -> FR); an entity not in the map stays unlabelled until its page is read.
+      country_hint: d?.country ?? k.entityCountries.find(([fragment]) => r.entity.toLowerCase().includes(fragment))?.[1] ?? null,
       description: ctx.known.has(r.id) ? null : d ? (d.text ?? "") : undefined,
     };
   });

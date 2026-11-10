@@ -21,6 +21,7 @@ function cfg(company: Pick<Company, "slug" | "source_config">) {
     list: configString(c, "list_url", company.slug),
     template: typeof c.page_template === "string" ? c.page_template : null,
     maxPages: typeof c.max_pages === "number" ? c.max_pages : 1,
+    pageStart: typeof c.page_start === "number" ? c.page_start : 1, // first value of {n}: 0 for a zero-based pager
     link: re("link_regex", "g"),
     item: re("item_regex", "g"),
     itemEnd: typeof c.item_end === "string" ? c.item_end : null,
@@ -100,11 +101,12 @@ export const linkListDetail: DetailFetcher = async (company, job) => {
 
 async function fetchAll(k: Cfg): Promise<string[]> {
   const found = new Set<string>();
-  for (let n = 1; n <= k.maxPages; n++) {
+  for (let i = 0; i < k.maxPages; i++) {
+    const n = i + k.pageStart;
     const before = found.size;
     const url = k.template ? k.template.replace("{n}", String(n)) : k.list;
     const html = await getText(url).catch((e: unknown) => {
-      if (n === 1) throw e;
+      if (i === 0) throw e;
       return "";
     });
     for (const m of html.matchAll(k.link!)) found.add(new URL(decodeEntities(m[1]), url).toString());

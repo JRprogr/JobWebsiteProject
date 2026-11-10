@@ -418,5 +418,24 @@
     "to_type": "company",
     "note": "Europropulsion, the maker of the solid boosters for Ariane 6 and Vega-C, is owned equally by ArianeGroup and Avio.",
     "source_url": "https://en.wikipedia.org/wiki/Europropulsion"
+  },
+  {
+    "from": "loft-orbital",
+    "to": "Orbitworks",
+    "kind": "joint_venture",
+    "year": 2024,
+    "to_type": "company",
+    "note": "Orbitworks (Abu Dhabi) is a satellite-production joint venture of Loft Orbital and Marlan Space, announced August 2024; it builds Loft Orbital-platform satellites for the UAE.",
+    "source_url": "https://www.satellitetoday.com/manufacturing/2024/08/26/loft-orbital-marlan-space-form-satellite-manufacturing-jv-orbitworks-in-the-uae"
+  },
+  {
+    "from": "Marlan Space",
+    "to": "Orbitworks",
+    "kind": "joint_venture",
+    "year": 2024,
+    "from_type": "company",
+    "to_type": "company",
+    "note": "Marlan Space (Abu Dhabi, affiliated with International Holding Company) is the UAE partner in the Orbitworks satellite-production joint venture with Loft Orbital.",
+    "source_url": "https://www.satellitetoday.com/manufacturing/2024/08/26/loft-orbital-marlan-space-form-satellite-manufacturing-jv-orbitworks-in-the-uae"
   }
 ]

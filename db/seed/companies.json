@@ -1970,7 +1970,13 @@
       "division_id": "2248246747",
       "company_prefix": "Liebherr-Aerospace",
       "detail_page_id": "4294646",
-      "default_country": "DE"
+      "entity_countries": {
+        "Lindenberg": "DE",
+        "Toulouse": "FR",
+        "Coatings": "FR",
+        "Montauban": "FR",
+        "Brasil": "BR"
+      }
     },
     "active": true,
     "careers_url": "https://www.liebherr.com/en-us/careers/job-vacancies-4294645?filter=2248246747",
@@ -2139,5 +2145,759 @@
     "careers_url": "https://leonardocompany.wd3.myworkdayjobs.com/en-US/LeonardoCareerSite",
     "hq_country": "IT",
     "logo_url": "/logos/telespazio.png"
+  },
+  {
+    "name": "K2 Space",
+    "slug": "k2-space",
+    "classification": "satellites",
+    "source_type": "greenhouse",
+    "source_config": {
+      "board_token": "k2spacecorporation",
+      "default_country": "US"
+    },
+    "active": true,
+    "careers_url": "https://www.k2space.com/careers",
+    "hq_country": "US",
+    "logo_url": "/logos/k2-space.png"
+  },
+  {
+    "name": "Atmos Space Cargo",
+    "slug": "atmos-space-cargo",
+    "classification": "space-ops",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "link-list",
+      "list_url": "https://jobs.world.luccasoftware.com/atmos-space-cargo",
+      "item_regex": "<a\\s+class=\"jobBoard-offers-item-link card-link\"\\s+href=\"(?<url>/atmos-space-cargo/[^\"]+)\"\\s*>\\s*(?<title>[^<]+?)\\s*</a>[\\s\\S]*?<span class=\"tag palette-glacier\">(?<location>[^<]+)</span>",
+      "fetch_text": true,
+      "body_marker": "class=\"jobOffer-article-content",
+      "location_strip": ",\\s*\\d{4,5}(?=,)",
+      "default_country": "DE"
+    },
+    "active": true,
+    "careers_url": "https://jobs.world.luccasoftware.com/atmos-space-cargo",
+    "hq_country": "DE",
+    "logo_url": "/logos/atmos-space-cargo.png"
+  },
+  {
+    "name": "Sateliot",
+    "slug": "sateliot",
+    "classification": "satellites",
+    "source_type": "teamtailor",
+    "source_config": {
+      "host": "careers.sateliot.com",
+      "default_country": "ES"
+    },
+    "active": true,
+    "careers_url": "https://careers.sateliot.com/jobs",
+    "hq_country": "ES",
+    "logo_url": "/logos/sateliot.png"
+  },
+  {
+    "name": "Satlantis",
+    "slug": "satlantis",
+    "classification": "earth-observation",
+    "source_type": "none",
+    "source_config": {},
+    "active": false,
+    "careers_url": null,
+    "hq_country": "ES",
+    "logo_url": "/logos/satlantis.png"
+  },
+  {
+    "name": "SatRec Initiative",
+    "slug": "satrec-initiative",
+    "classification": "earth-observation",
+    "source_type": "none",
+    "source_config": {},
+    "active": false,
+    "careers_url": null,
+    "hq_country": "KR",
+    "logo_url": "/logos/satrec-initiative.png"
+  },
+  {
+    "name": "Space Inventor",
+    "slug": "space-inventor",
+    "classification": "satellites",
+    "source_type": "hron",
+    "source_config": {
+      "subdomain": "spaceinventor",
+      "default_country": "DK"
+    },
+    "active": true,
+    "careers_url": "https://space-inventor.com/career",
+    "hq_country": "DK",
+    "logo_url": "/logos/space-inventor.png"
+  },
+  {
+    "name": "Stellant Systems",
+    "slug": "stellant-systems",
+    "classification": "components",
+    "source_type": "none",
+    "source_config": {},
+    "active": false,
+    "careers_url": "https://careers-stellantsystems.icims.com/jobs/search",
+    "hq_country": "US",
+    "logo_url": "/logos/stellant-systems.png"
+  },
+  {
+    "name": "Synspective",
+    "slug": "synspective",
+    "classification": "earth-observation",
+    "source_type": "recruitee",
+    "source_config": {
+      "host": "careers.synspective.com",
+      "default_country": "JP"
+    },
+    "active": true,
+    "careers_url": "https://careers.synspective.com/",
+    "hq_country": "JP",
+    "logo_url": "/logos/synspective.png"
+  },
+  {
+    "name": "ThrustMe",
+    "slug": "thrustme",
+    "classification": "propulsion",
+    "source_type": "teamtailor",
+    "source_config": {
+      "host": "careers.thrustme.fr",
+      "default_country": "FR"
+    },
+    "active": true,
+    "careers_url": "https://careers.thrustme.fr/#jobs",
+    "hq_country": "FR",
+    "logo_url": "/logos/thrustme.png"
+  },
+  {
+    "name": "UP42",
+    "slug": "up42",
+    "classification": "services",
+    "source_type": "recruitee",
+    "source_config": {
+      "host": "up42gmbh.recruitee.com",
+      "default_country": "DE"
+    },
+    "active": true,
+    "careers_url": "https://up42.com/careers",
+    "hq_country": "DE",
+    "logo_url": "/logos/up42.png"
+  },
+  {
+    "name": "Warpspace",
+    "slug": "warpspace",
+    "classification": "components",
+    "source_type": "none",
+    "source_config": {},
+    "active": false,
+    "careers_url": null,
+    "hq_country": "JP",
+    "logo_url": "/logos/warpspace.png"
+  },
+  {
+    "name": "Aerospacelab",
+    "slug": "aerospacelab",
+    "classification": "satellites",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "link-list",
+      "list_url": "https://www.aerospacelab.com/jobs",
+      "item_regex": "<a href=\"(?<url>/jobs/detail/[^\"]+)\">\\s*<div class=\"x_wd_jobs card[^\"]*\">\\s*<h3[^>]*>(?<title>[^<]+)</h3>[\\s\\S]*?x_wd_jobs_country[\\s\\S]*?<span class=\"display-4[^\"]*\">(?<location>[^<]+)</span>",
+      "fetch_text": true,
+      "body_marker": "itemprop=\"description\"",
+      "id_regex": "-(\\d+)$",
+      "default_country": "BE"
+    },
+    "active": true,
+    "careers_url": "https://www.aerospacelab.com/jobs",
+    "hq_country": "BE",
+    "logo_url": "/logos/aerospacelab.png"
+  },
+  {
+    "name": "Milbank",
+    "slug": "milbank",
+    "classification": "services",
+    "source_type": "none",
+    "source_config": {},
+    "active": false,
+    "careers_url": null,
+    "hq_country": "US",
+    "logo_url": "/logos/milbank.png"
+  },
+  {
+    "name": "Northrop Grumman",
+    "slug": "northrop-grumman",
+    "classification": "prime",
+    "source_type": "eightfold",
+    "source_config": {
+      "base": "https://jobs.northropgrumman.com",
+      "domain": "ngc.com",
+      "locations": [
+        "United Kingdom",
+        "Italy",
+        "Poland",
+        "Germany",
+        "Norway",
+        "Netherlands",
+        "Spain",
+        "France",
+        "Belgium",
+        "Romania",
+        "Denmark",
+        "Sweden",
+        "Finland",
+        "Turkey",
+        "Greece",
+        "Czech Republic",
+        "Portugal",
+        "Switzerland",
+        "Austria",
+        "Ireland"
+      ],
+      "every_hours": 6
+    },
+    "active": true,
+    "careers_url": "https://jobs.northropgrumman.com/careers",
+    "hq_country": "US",
+    "logo_url": "/logos/northrop-grumman.png"
+  },
+  {
+    "name": "Astranis",
+    "slug": "astranis",
+    "classification": "satellites",
+    "source_type": "greenhouse",
+    "source_config": {
+      "board_token": "astranis",
+      "default_country": "US"
+    },
+    "active": true,
+    "careers_url": "https://www.astranis.com/careers#open-roles",
+    "hq_country": "US",
+    "logo_url": "/logos/astranis.png"
+  },
+  {
+    "name": "AWS & Amazon Leo",
+    "slug": "aws",
+    "classification": "space-ops",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "amazon-jobs",
+      "queries": [
+        "Amazon Leo",
+        "Project Kuiper",
+        "AWS Ground Station",
+        "satellite"
+      ],
+      "team_regex": "kuiper",
+      "text_regex": "ground station|satellite|spacecraft|\bLEO\b",
+      "default_country": "US",
+      "every_hours": 6
+    },
+    "active": true,
+    "careers_url": "https://www.amazon.jobs/en/search?base_query=space",
+    "hq_country": "US",
+    "logo_url": "/logos/aws.png"
+  },
+  {
+    "name": "Dhruva Space",
+    "slug": "dhruva-space",
+    "classification": "satellites",
+    "source_type": "none",
+    "source_config": {},
+    "active": false,
+    "careers_url": "https://www.dhruvaspace.com/careers",
+    "hq_country": "IN",
+    "logo_url": "/logos/dhruva-space.png"
+  },
+  {
+    "name": "iRocket",
+    "slug": "irocket",
+    "classification": "defence",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "link-list",
+      "list_url": "https://irocketusa.com/careers",
+      "link_regex": "href='(/careers/[a-z0-9-]+)'",
+      "location_regex": "color: #EB1B23\">[^·<]*·\\s*([^·<]+?)\\s*·",
+      "default_country": "US"
+    },
+    "active": true,
+    "careers_url": "https://irocketusa.com/careers",
+    "hq_country": "US",
+    "logo_url": "/logos/irocket.png"
+  },
+  {
+    "name": "Katalyst Space",
+    "slug": "katalyst-space",
+    "classification": "space-ops",
+    "source_type": "greenhouse",
+    "source_config": {
+      "board_token": "katalyst",
+      "default_country": "US"
+    },
+    "active": true,
+    "careers_url": "https://www.katalystspace.com/careers",
+    "hq_country": "US",
+    "logo_url": "/logos/katalyst-space.png"
+  },
+  {
+    "name": "Kratos",
+    "slug": "kratos",
+    "classification": "defence",
+    "source_type": "none",
+    "source_config": {},
+    "active": false,
+    "careers_url": "https://www.kratosdefense.com/careers/open-roles",
+    "hq_country": "US",
+    "logo_url": "/logos/kratos.png"
+  },
+  {
+    "name": "Manufacturo",
+    "slug": "manufacturo",
+    "classification": "services",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "link-list",
+      "list_url": "https://manufacturo.com/company/career/",
+      "link_regex": "href=\"(/company/career/[a-z0-9-]+/)\"",
+      "location_regex": "Location:&nbsp;<strong>([^<]+)</strong>",
+      "location_strip": "\\s*(?:·|&#xB7;|&middot;).*$"
+    },
+    "active": true,
+    "careers_url": "https://manufacturo.com/company/career/",
+    "hq_country": "JP",
+    "logo_url": "/logos/manufacturo.png"
+  },
+  {
+    "name": "Muon Space",
+    "slug": "muon-space",
+    "classification": "satellites",
+    "source_type": "greenhouse",
+    "source_config": {
+      "board_token": "muonspace",
+      "default_country": "US"
+    },
+    "active": true,
+    "careers_url": "https://www.muonspace.com/positions/",
+    "hq_country": "US",
+    "logo_url": "/logos/muon-space.png"
+  },
+  {
+    "name": "Neo Space Group",
+    "slug": "neo-space-group",
+    "classification": "services",
+    "source_type": "none",
+    "source_config": {},
+    "active": false,
+    "careers_url": null,
+    "hq_country": "SA",
+    "logo_url": "/logos/neo-space-group.png"
+  },
+  {
+    "name": "Satellogic",
+    "slug": "satellogic",
+    "classification": "earth-observation",
+    "source_type": "bamboohr",
+    "source_config": {
+      "subdomain": "satellogic"
+    },
+    "active": true,
+    "careers_url": "https://satellogic.bamboohr.com/careers",
+    "hq_country": "AR",
+    "logo_url": "/logos/satellogic.png"
+  },
+  {
+    "name": "Vast",
+    "slug": "vast",
+    "classification": "space-ops",
+    "source_type": "greenhouse",
+    "source_config": {
+      "board_token": "vast",
+      "default_country": "US"
+    },
+    "active": true,
+    "careers_url": "https://www.vastspace.com/careers",
+    "hq_country": "US",
+    "logo_url": "/logos/vast.png"
+  },
+  {
+    "name": "Sierra Space",
+    "slug": "sierra-space",
+    "classification": "components",
+    "source_type": "workday",
+    "source_config": {
+      "tenant": "sierraspace",
+      "host": "wd1",
+      "site": "Sierra_Space_External_Career_Site",
+      "default_country": "US"
+    },
+    "active": true,
+    "careers_url": "https://sierraspace.wd1.myworkdayjobs.com/Sierra_Space_External_Career_Site",
+    "hq_country": "US",
+    "logo_url": "/logos/sierra-space.png"
+  },
+  {
+    "name": "Northwood Space",
+    "slug": "northwood-space",
+    "classification": "space-ops",
+    "source_type": "ashby",
+    "source_config": {
+      "board": "NorthwoodSpace",
+      "default_country": "US"
+    },
+    "active": true,
+    "careers_url": "https://www.northwoodspace.io/careers",
+    "hq_country": "US",
+    "logo_url": "/logos/northwood-space.png"
+  },
+  {
+    "name": "Starcloud",
+    "slug": "starcloud",
+    "classification": "space-ops",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "link-list",
+      "list_url": "https://starcloud.octbr.ai/",
+      "item_regex": "<a href=\"(?<url>https://starcloud\\.octbr\\.ai/jobs/[^\"]+)\">(?<title>[^<]+)</a>\\s*<span>(?<location>[^·<]+?)\\s*·",
+      "fetch_text": true,
+      "body_marker": "<section class=\"prose",
+      "title_skip": "^internships?$",
+      "default_country": "US"
+    },
+    "active": true,
+    "careers_url": "https://starcloud.octbr.ai/#open-roles",
+    "hq_country": "US",
+    "logo_url": "/logos/starcloud.png"
+  },
+  {
+    "name": "TNO",
+    "slug": "tno",
+    "classification": "institutions",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "link-list",
+      "list_url": "https://www.tno.nl/en/careers/vacancies/?Zoe_Selected_facet%3ACareers%20Vakgebied=808&Zoe_Selected_facet%3ACareers%20Vakgebied=5077&Zoe_Selected_facet%3ACareers%20Vakgebied=840",
+      "page_template": "https://www.tno.nl/en/careers/vacancies/?Zoe_Selected_facet%3ACareers%20Vakgebied=808&Zoe_Selected_facet%3ACareers%20Vakgebied=5077&Zoe_Selected_facet%3ACareers%20Vakgebied=840&pager_page={n}",
+      "page_start": 0,
+      "max_pages": 3,
+      "link_regex": "href=\"(https://www\\.tno\\.nl/en/careers/vacancies/\\d{4}/[^\"]+)\"",
+      "jsonld": true,
+      "default_country": "NL"
+    },
+    "active": true,
+    "careers_url": "https://www.tno.nl/en/careers/vacancies/",
+    "hq_country": "NL",
+    "logo_url": "/logos/tno.png"
+  },
+  {
+    "name": "TYTAN Technologies",
+    "slug": "tytan-technologies",
+    "classification": "defence",
+    "source_type": "recruitee",
+    "source_config": {
+      "host": "tytantechnologiesgmbh.recruitee.com",
+      "default_country": "DE"
+    },
+    "active": true,
+    "careers_url": "https://www.tytan-technologies.com/careers",
+    "hq_country": "DE",
+    "logo_url": "/logos/tytan-technologies.png"
+  },
+  {
+    "name": "Firefly Aerospace",
+    "slug": "firefly-aerospace",
+    "classification": "launch",
+    "source_type": "workday",
+    "source_config": {
+      "tenant": "fireflyspace",
+      "host": "wd115",
+      "site": "Firefly",
+      "default_country": "US"
+    },
+    "active": true,
+    "careers_url": "https://fireflyspace.wd115.myworkdayjobs.com/Firefly",
+    "hq_country": "US",
+    "logo_url": "/logos/firefly-aerospace.png"
+  },
+  {
+    "name": "EchoStar",
+    "slug": "echostar",
+    "classification": "satellites",
+    "source_type": "jibe",
+    "source_config": {
+      "base": "https://jobs.echostar.com",
+      "default_country": "US",
+      "brand_field": "tags4",
+      "brand_regex": "^(EchoStar|Hughes)$"
+    },
+    "active": true,
+    "careers_url": "https://jobs.echostar.com/jobs?page=1",
+    "hq_country": "US",
+    "logo_url": "/logos/echostar.png"
+  },
+  {
+    "name": "Elveo",
+    "slug": "elveo",
+    "classification": "satellites",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "link-list",
+      "list_url": "https://www.elveo.com/careers",
+      "link_regex": "href=\"(/careers/[a-z0-9-]+)\"",
+      "jsonld": true,
+      "default_country": "US"
+    },
+    "active": true,
+    "careers_url": "https://www.elveo.com/careers#open-positions",
+    "hq_country": "US",
+    "logo_url": "/logos/elveo.png"
+  },
+  {
+    "name": "L3Harris",
+    "slug": "l3harris",
+    "classification": "defence",
+    "source_type": "talentbrew",
+    "source_config": {
+      "base": "https://careers.l3harris.com/en",
+      "default_country": "US",
+      "every_hours": 6
+    },
+    "active": true,
+    "careers_url": "https://careers.l3harris.com/en/search-jobs",
+    "hq_country": "US",
+    "logo_url": "/logos/l3harris.png"
+  },
+  {
+    "name": "Gilat Satellite Networks",
+    "slug": "gilat",
+    "classification": "satellites",
+    "source_type": "none",
+    "source_config": {},
+    "active": false,
+    "careers_url": null,
+    "hq_country": "IL",
+    "logo_url": "/logos/gilat.png"
+  },
+  {
+    "name": "Nara Space",
+    "slug": "nara-space",
+    "classification": "satellites",
+    "source_type": "none",
+    "source_config": {},
+    "active": false,
+    "careers_url": "https://naraspace.careers.team/job-descriptions",
+    "hq_country": "KR",
+    "logo_url": "/logos/nara-space.png"
+  },
+  {
+    "name": "Space42",
+    "slug": "space42",
+    "classification": "satellites",
+    "source_type": "oraclecloud",
+    "source_config": {
+      "host": "fa-euca-saasfaprod1.fa.ocs.oraclecloud.com",
+      "site": "Space42Careers",
+      "site_number": "CX_1",
+      "default_country": "AE"
+    },
+    "active": true,
+    "careers_url": "https://fa-euca-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Space42Careers",
+    "hq_country": "AE",
+    "logo_url": "/logos/space42.png"
+  },
+  {
+    "name": "Spacebridge",
+    "slug": "spacebridge",
+    "classification": "satellites",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "link-list",
+      "list_url": "https://spacebridge.com/job-openings/",
+      "link_regex": "href=\"(https://spacebridge\\.com/jobs/[a-z0-9-]+/)\"",
+      "location_regex": "Job Location: </strong></span><span class=\"awsm-job-specification-term\">([^<]+)"
+    },
+    "active": true,
+    "careers_url": "https://spacebridge.com/job-openings/",
+    "hq_country": "CA",
+    "logo_url": "/logos/spacebridge.png"
+  },
+  {
+    "name": "SATIM",
+    "slug": "satim",
+    "classification": "services",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "link-list",
+      "list_url": "https://www.satim.co/careers/",
+      "item_regex": "<a class=\"OpenPositions-module--jobRow[^\"]*\" href=\"(?<url>[^\"]+)\"[^>]*>[\\s\\S]*?OpenPositions-module--jobName[^\"]*\">(?<title>[^<]+)</div>[\\s\\S]*?OpenPositions-module--loc[^\"]*\">(?<location>[^<]+)</span>",
+      "item_end": "</a>",
+      "id_regex": "/([^/]+)/?$",
+      "default_country": "PL"
+    },
+    "active": true,
+    "careers_url": "https://www.satim.co/careers/",
+    "hq_country": "PL",
+    "logo_url": "/logos/satim.png"
+  },
+  {
+    "name": "CloudFerro",
+    "slug": "cloudferro",
+    "classification": "services",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "traffit",
+      "host": "cloudferro.traffit.com",
+      "default_country": "PL"
+    },
+    "active": true,
+    "careers_url": "https://www.cloudferro.com/careers/job-offers/",
+    "hq_country": "PL",
+    "logo_url": "/logos/cloudferro.png"
+  },
+  {
+    "name": "Comtech",
+    "slug": "comtech",
+    "classification": "satellites",
+    "source_type": "adp",
+    "source_config": {
+      "cid": "09a14fa2-30e8-49e6-80ed-82a5812bd326",
+      "cc_id": "9200365399883_2",
+      "default_country": "US"
+    },
+    "active": true,
+    "careers_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=09a14fa2-30e8-49e6-80ed-82a5812bd326&ccId=9200365399883_2&lang=en_US",
+    "hq_country": "US",
+    "logo_url": "/logos/comtech.png"
+  },
+  {
+    "name": "Contec",
+    "slug": "contec",
+    "classification": "services",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "link-list",
+      "list_url": "https://contec.career.greetinghr.com/ko/apply",
+      "json_regex": "<script id=\"__NEXT_DATA__\"[^>]*>([\\s\\S]*?)</script>",
+      "json_path": "props.pageProps.dehydratedState.queries.4.state.data",
+      "json_map": {
+        "id": "openingId",
+        "title": "title",
+        "location": "openingJobPosition.openingJobPositions.0.workspacePlace.location",
+        "department": "workspaceDivision.division"
+      },
+      "default_country": "KR"
+    },
+    "active": true,
+    "careers_url": "https://contec.career.greetinghr.com/ko/apply",
+    "hq_country": "KR",
+    "logo_url": "/logos/contec.png"
+  },
+  {
+    "name": "MHI Launch Services",
+    "slug": "mhi-launch-services",
+    "classification": "launch",
+    "source_type": "none",
+    "source_config": {},
+    "active": false,
+    "careers_url": "https://mhicareers.com/search/",
+    "hq_country": "JP",
+    "logo_url": "/logos/mhi-launch-services.png"
+  },
+  {
+    "name": "Nexat",
+    "slug": "nexat",
+    "classification": "satellites",
+    "source_type": "none",
+    "source_config": {},
+    "active": false,
+    "careers_url": "https://www.nexat.be/careers",
+    "hq_country": "BE",
+    "logo_url": "/logos/nexat.png"
+  },
+  {
+    "name": "Open Cosmos",
+    "slug": "open-cosmos",
+    "classification": "space-ops",
+    "source_type": "teamtailor",
+    "source_config": {
+      "host": "careers.open-cosmos.com",
+      "default_country": "GB"
+    },
+    "active": true,
+    "careers_url": "https://careers.open-cosmos.com/jobs",
+    "hq_country": "GB",
+    "logo_url": "/logos/open-cosmos.png"
+  },
+  {
+    "name": "Hypersonica",
+    "slug": "hypersonica",
+    "classification": "defence",
+    "source_type": "lever",
+    "source_config": {
+      "site": "hypersonica-prod",
+      "default_country": "DE"
+    },
+    "active": true,
+    "careers_url": "https://www.hypersonica.com/en/careers/",
+    "hq_country": "DE",
+    "logo_url": "/logos/hypersonica.png"
+  },
+  {
+    "name": "Transcelestial",
+    "slug": "transcelestial",
+    "classification": "components",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "link-list",
+      "list_url": "https://employmenthero.com/SG/jobs/organisations/transcelestial/",
+      "link_regex": "href=\"(https://employmenthero\\.com/sg/jobs/position/transcelestial[^\"]+)\" class=\"company-jobs-list",
+      "jsonld": true,
+      "default_country": "SG"
+    },
+    "active": true,
+    "careers_url": "https://employmenthero.com/SG/jobs/organisations/transcelestial/",
+    "hq_country": "SG",
+    "logo_url": "/logos/transcelestial.png"
+  },
+  {
+    "name": "Archangel Lightworks",
+    "slug": "archangel-lightworks",
+    "classification": "components",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "link-list",
+      "list_url": "https://archangellightworks.breezy.hr/json",
+      "json_regex": "^([\\s\\S]*)$",
+      "json_path": "",
+      "json_map": {
+        "id": "id",
+        "title": "name",
+        "location": "location.city",
+        "department": "type.name",
+        "url": "url"
+      },
+      "default_country": "GB"
+    },
+    "active": true,
+    "careers_url": "https://archangellightworks.breezy.hr/",
+    "hq_country": "GB",
+    "logo_url": "/logos/archangel-lightworks.png"
+  },
+  {
+    "name": "Astrolight",
+    "slug": "astrolight",
+    "classification": "components",
+    "source_type": "custom",
+    "source_config": {
+      "kind": "link-list",
+      "list_url": "https://astrolight.com/careers/",
+      "item_regex": "<h3 class=\"astrolight-job__title\">(?<title>[^<]+)</h3><p class=\"astrolight-job__meta\">(?<location>[^<]+)</p><a class=\"astrolight-job__button\" href=\"(?<url>[^\"]+)\"",
+      "item_end": "</article>",
+      "id_regex": "(\\d+)(?:\\?.*)?$",
+      "default_country": "LT"
+    },
+    "active": true,
+    "careers_url": "https://astrolight.com/careers/",
+    "hq_country": "LT",
+    "logo_url": "/logos/astrolight.png"
   }
 ]

@@ -156,9 +156,10 @@ function tidySegment(segment: string): string {
   return m && COUNTRIES[m[2].trim().toLowerCase()] ? `${m[1].trim()}, ${m[2].trim()}` : s;
 }
 
-// "Italy, France, Germany, Spain" and "Prague, Munich" list several places in one string; a lone "City, Country" pair is not a list.
+// "Italy, France, Germany, Spain", "Belgium & France", "France, Germany or Poland" and "Prague, Munich" list several places in one string;
+// a lone "City, Country" pair is not a list. The "&"/"and"/"or" joiners only count when every part is a known country or city.
 function splitList(segment: string): string[] {
-  const parts = segment.split(",").map(clean).filter(Boolean);
+  const parts = segment.split(/,|\s+(?:&|and|or)\s+/i).map(clean).filter(Boolean);
   if (parts.length < 2) return [segment];
   if (parts.every((p) => COUNTRIES[p.toLowerCase()])) return parts;
   if (parts.every((p) => cityLookup(p))) return parts;

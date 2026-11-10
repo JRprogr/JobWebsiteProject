@@ -232,5 +232,57 @@
   },
   "edgx": {
     "ted": []
+  },
+  "northrop-grumman": {
+    "terms": [
+      "NORTHROP GRUMMAN"
+    ]
+  },
+  "l3harris": {
+    "terms": [
+      "L3HARRIS",
+      "L3 TECHNOLOGIES"
+    ]
+  },
+  "firefly-aerospace": {
+    "terms": [
+      "FIREFLY AEROSPACE"
+    ]
+  },
+  "sierra-space": {
+    "terms": [
+      "SIERRA SPACE"
+    ]
+  },
+  "kratos": {
+    "terms": [
+      "KRATOS"
+    ]
+  },
+  "muon-space": {
+    "terms": [
+      "MUON SPACE"
+    ]
+  },
+  "echostar": {
+    "terms": [
+      "ECHOSTAR",
+      "HUGHES NETWORK SYSTEMS"
+    ]
+  },
+  "comtech": {
+    "terms": [
+      "COMTECH"
+    ]
+  },
+  "aws": {
+    "terms": [
+      "AMAZON WEB SERVICES"
+    ]
+  },
+  "stellant-systems": {
+    "terms": [
+      "STELLANT"
+    ]
   }
 }

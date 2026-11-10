@@ -4,6 +4,8 @@ import type { Adapter, Company, DetailFetcher, NormalizedJob } from "../types.ts
 import { configString, getJson, isEvergreen } from "./http.ts";
 
 // Jibe (iCIMS Talent Cloud) career sites such as careers.viasat.com: GET <base>/api/jobs?page=N&limit=100, descriptions inline.
+// source_config {base, default_country?, brand_field?, brand_regex?}: a group's site that lists several brands (EchoStar: 500 of its 650 roles
+// are DISH TV field technicians and sales agents) is narrowed to the brands whose tag matches, e.g. brand_field "tags4", brand_regex "^(EchoStar|Hughes)$".
 type Job = {
   slug?: string;
   req_id: string;
@@ -20,9 +22,20 @@ type Job = {
   salary_min_value?: number | null;
   salary_max_value?: number | null;
   location_type?: string | null;
-};
+} & Record<string, unknown>;
 
 const base = (company: Pick<Company, "slug" | "source_config">) => configString(company.source_config, "base", company.slug).replace(/\/$/, "");
+
+function narrow(company: Company, jobs: Job[]): Job[] {
+  const field = company.source_config.brand_field;
+  const regex = company.source_config.brand_regex;
+  if (typeof field !== "string" || typeof regex !== "string") return jobs;
+  const re = new RegExp(regex, "i");
+  return jobs.filter((j) => {
+    const v = j[field];
+    return (Array.isArray(v) ? v : [v]).some((x) => typeof x === "string" && re.test(x));
+  });
+}
 
 async function all(company: Company): Promise<Job[]> {
   const out: Job[] = [];
@@ -31,7 +44,7 @@ async function all(company: Company): Promise<Job[]> {
     out.push(...res.jobs.map((j) => j.data));
     if (out.length >= res.totalCount || res.jobs.length === 0) break;
   }
-  return out;
+  return narrow(company, out);
 }
 
 const bodyText = (j: Job) => htmlToText([j.description, j.responsibilities, j.qualifications].filter(Boolean).join("\n\n"));

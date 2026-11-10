@@ -5,7 +5,8 @@ import { configString, defaultCountry, getText, isEvergreen } from "./http.ts";
 
 // Radancy TalentBrew career sites (Boeing). The search page loads its results from <base>/search-jobs/results as JSON whose
 // `results` field is an HTML list; each job page carries schema.org JobPosting JSON-LD with the full description.
-// source_config: { base, keywords?, organization_ids?, default_country? }
+// source_config: { base, keywords?, organization_ids?, default_country? }; base may carry a language path (L3Harris: https://careers.l3harris.com/en),
+// the job links the site returns are absolute paths ("/en/job/...") and are joined to the host, not appended to base
 type Row = { id: string; path: string; title: string; location: string | null; date: string | null };
 
 const cfg = (company: Pick<Company, "slug" | "source_config">) => ({
@@ -27,8 +28,10 @@ function url(company: Pick<Company, "slug" | "source_config">, page: number): st
   return `${base}/search-jobs/results?${q}`;
 }
 
+// Two list layouts exist: Boeing's (a link with the title in a span, "job-info" spans) and L3Harris' (a link with an <h2> title and
+// "results-facet" spans, no date). Both end in an absolute path and a numeric data-job-id.
 export function parseResults(html: string): Row[] {
-  return [...html.matchAll(/<li[^>]*>\s*<a class="search-results__job-link" href="([^"]+)" data-job-id="(\d+)"><span class="search-results__job-title">([\s\S]*?)<\/span><\/a>([\s\S]*?)<\/li>/g)].map((m) => ({
+  const rows: Row[] = [...html.matchAll(/<li[^>]*>\s*<a class="search-results__job-link" href="([^"]+)" data-job-id="(\d+)"><span class="search-results__job-title">([\s\S]*?)<\/span><\/a>([\s\S]*?)<\/li>/g)].map((m) => ({
     id: m[2],
     path: decodeEntities(m[1]),
     title: decodeEntities(m[3].replace(/<[^>]+>/g, "")).trim(),
@@ -36,11 +39,19 @@ export function parseResults(html: string): Row[] {
     location: decodeEntities(/job-info location">([\s\S]*?)<\/span>/.exec(m[4])?.[1] ?? "").replace(/;?\s*and other locations$/i, "").trim() || null,
     date: /job-info date">([^<]*)</.exec(m[4])?.[1]?.trim() ?? null,
   }));
+  if (rows.length > 0) return rows;
+  return [...html.matchAll(/<li[^>]*>\s*<a href="([^"]+)" data-job-id="(\d+)">\s*<h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/a>\s*<\/li>/g)].map((m) => ({
+    id: m[2],
+    path: decodeEntities(m[1]),
+    title: decodeEntities(m[3].replace(/<[^>]+>/g, "")).trim(),
+    location: decodeEntities(/results-facet job-location[^"]*">([\s\S]*?)<\/span>/.exec(m[4])?.[1] ?? "").replace(/;?\s*and other locations$/i, "").trim() || null,
+    date: null,
+  }));
 }
 
 async function list(company: Company): Promise<Row[]> {
   const rows = new Map<string, Row>();
-  for (let page = 1; page <= 120; page++) {
+  for (let page = 1; page <= 250; page++) {
     const res = JSON.parse(await getText(url(company, page))) as { results?: string };
     const found = parseResults(res.results ?? "");
     const fresh = found.filter((r) => !rows.has(r.id));
@@ -52,7 +63,7 @@ async function list(company: Company): Promise<Row[]> {
 }
 
 async function fetchPosting(company: Pick<Company, "slug" | "source_config">, path: string): Promise<{ text: string | null; posted: string | null }> {
-  const html = await getText(`${cfg(company).base}${path}`);
+  const html = await getText(new URL(path, cfg(company).base).toString());
   for (const m of html.matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
     try {
       const j = parseJsonLd(m[1]) as { "@type"?: string; description?: string; datePosted?: string };
@@ -96,7 +107,7 @@ export const talentbrew: Adapter = async (company, ctx) => {
     location_raw: r.location,
     remote: /\bremote\b/i.test(r.location ?? ""),
     department: null,
-    url: `${base}${r.path}`,
+    url: new URL(r.path, base).toString(),
     salary_min: null,
     salary_max: null,
     salary_currency: null,

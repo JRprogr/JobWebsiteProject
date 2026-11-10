@@ -8,6 +8,8 @@ import { linkList, linkListDetail } from "./linklist.ts";
 import { safran, safranDetail } from "./safran.ts";
 import { wixBoard, wixBoardDetail } from "./wixboard.ts";
 import { base44Odoo, base44OdooDetail } from "./base44odoo.ts";
+import { amazonJobs, amazonDetail } from "./amazon.ts";
+import { traffit, traffitDetail } from "./traffit.ts";
 import type { Adapter, DetailFetcher, NormalizedJob } from "../types.ts";
 
 
@@ -147,6 +149,8 @@ const kinds: Record<string, { adapter: Adapter; detail: DetailFetcher }> = {
   "wix-board": { adapter: wixBoard, detail: wixBoardDetail },
   "safran-web": { adapter: safran, detail: safranDetail },
   "base44-odoo": { adapter: base44Odoo, detail: base44OdooDetail },
+  "amazon-jobs": { adapter: amazonJobs, detail: amazonDetail },
+  traffit: { adapter: traffit, detail: traffitDetail },
 };
 
 const kindOf = (company: { slug: string; source_config: Record<string, unknown> }) => {

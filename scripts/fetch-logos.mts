@@ -81,6 +81,16 @@ type Override = { url: string; background?: string; size?: number; svg?: (text: 
 const OVERRIDES: Record<string, Override> = {
   // The site icon is a white-on-transparent mark made for a dark header, so it gets a navy disc
   swissto12: { url: "https://swissto12.com/wp-content/uploads/2024/06/logo.svg", background: "#0b1f3a", size: 96 },
+  // bug log 16: sites that block us, or whose icon is white on transparent and needs a tile of its own
+  "satrec-initiative": { url: "https://www.satreci.com/theme/responsive_satreci/include/img/sns_logo.png", size: 118 },
+  kratos: { url: "https://www.kratosdefense.com/wp-content/uploads/2025/05/brand-logo-white.svg", background: "#111111", size: 120 },
+  elveo: { url: "https://www.elveo.com/apple-touch-icon.png", size: 128 },
+  satim: { url: "https://www.satim.co/icons/icon-256x256.png", background: "#0b1f3a", size: 100 },
+  "northrop-grumman": { url: "https://commons.wikimedia.org/wiki/Special:FilePath/Northrop_Grumman_logo_blue-on-clear_2020.svg", size: 118 },
+  l3harris: { url: "https://www.l3harris.com/themes/custom/l3harris/images/logo-footer.svg", background: "#0c2340", size: 120 },
+  spacebridge: { url: "https://spacebridge.com/wp-content/uploads/2022/02/cropped-cropped-SpaceBridgeFavicon-180x180.png", background: "#101c33", size: 108 },
+  transcelestial: { url: "https://transcelestial.com/wp-content/uploads/2022/09/logo_min_white.svg", background: "#0f2b3d", size: 100 },
+  "neo-space-group": { url: "https://neospacegroup.com/assets/icons/logo.svg", background: "#0f2a43", size: 92 },
   novaspace: { url: "https://nova.space/wp-content/uploads/2024/07/emblem.png", size: 104 },
   // Wordmark on black, with "AST" in white like the brand's dark-background version (the SVG has it orange like the rest)
   "ast-spacemobile": {
@@ -140,6 +150,8 @@ const LOCAL: Record<string, Local> = {
   essp: { key: true, size: 110 },
   // already a square icon with its own gradient background, not padding to remove
   aiko: { size: 120 },
+  // supplied by the user (the company's site blocks the download): a 52 px blue mark on white
+  space42: { key: true, size: 100 },
 };
 
 // Turns the solid background (the top-left pixel's colour) transparent. Edge pixels are blends of mark and background, so their
