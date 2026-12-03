@@ -74,7 +74,8 @@ Environment variables (see `.env.example`):
 ### Scraping
 
 Scraping does not run on Vercel. `.github/workflows/scrape.yml` runs every three hours and scrapes the companies that are due:
-every three hours by default, every six hours for the big career sites (`source_config.every_hours`). A run that would remove more than
+every three hours by default, every six hours for the big career sites and about once a day for Workday sites
+(`source_config.every_hours`). Workday companies also run one at a time with pauses. A run that would remove more than
 30% of a company's jobs is held back until the next run confirms it, so a blocked or broken source cannot wipe a board.
 The same run stores listing texts and tidies the database (scrape history older than 60 days, texts of jobs closed for a
 month). Add the production connection string as the Actions secret `DATABASE_URL` and the public address as the Actions variable
@@ -113,16 +114,16 @@ as the Actions secret `BACKUP_DATABASE_URL`.
 
 ## Monitoring
 
-`/api/health` answers 200 when the database is reachable and a scrape finished within the last twelve hours, and 503
+`/api/health` answers 200 when the database is reachable and a scrape finished within the last 30 hours, and 503
 otherwise (`down` or `stale`). `.github/workflows/monitor.yml` calls it hourly and fails, which makes GitHub email
 you, when it does not answer 200 three times in a row. It needs the Actions variable `SITE_URL`. A site that is paused on
 Vercel ("Pause Project") is recognised by its `x-vercel-error: DEPLOYMENT_PAUSED` header and skipped.
 
 **GitHub's own scheduler, not this project, sets the real cadence.** `scrape.yml`'s `cron` fires
 every three hours on paper, but GitHub only promises to run a scheduled workflow "around" that time, more so under load, and for this
-repo that has meant delays of a few minutes up to around 8.5 hours on almost every run since the schedule went live — a
+repo that has meant delays of a few minutes up to around 8.5 hours, and at times only one run a day: a
 documented GitHub limitation, worse for lower-traffic public repos, not something a workflow file can fix. `/api/health`'s
-threshold has margin above the worst delay seen so far. If you want the scrape to actually run on time, the only
+threshold has margin above that. If you want the scrape to actually run on time, the only
 real fix is triggering it from outside GitHub: a free external scheduler (the same kind of service as the uptime monitor
 below) that calls `POST https://api.github.com/repos/<you>/<repo>/actions/workflows/scrape.yml/dispatches` with
 `{"ref":"main"}` on its own timer, using a fine-grained GitHub token scoped to just this repository's Actions. That means

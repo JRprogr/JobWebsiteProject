@@ -1,9 +1,18 @@
-import { politeFetch } from "./http.ts";
-import { mapPool, sleep } from "../pool.ts";
+import { BotChallengeError, isBotChallenge, politeFetch } from "./http.ts";
+import { sleep } from "../pool.ts";
 import { decodeEntities, htmlToText } from "../text.ts";
 import type { Adapter, AdapterContext, Company, DetailFetcher, NormalizedJob } from "../types.ts";
 
 const PAGE_SIZE = 20; // Workday's CXS API rejects a larger limit (HTTP 400)
+
+// Workday's sites sit behind Cloudflare, which started answering the bot with a challenge in November 2026. So it asks for one
+// thing at a time with a pause in between (list pages, listing details, and the text top-up in lib/texts.ts).
+export const WORKDAY_GAP_MS = 600;
+
+function failure(res: Response, what: string): Error {
+  const message = `workday ${res.status} for ${what}`;
+  return isBotChallenge(res) ? new BotChallengeError(`${message} (Cloudflare bot challenge)`) : new Error(message);
+}
 
 type Config = {
   tenant: string;
@@ -81,7 +90,7 @@ async function fetchPage(c: Config, offset: number, applied?: Record<string, str
     }),
     signal: AbortSignal.timeout(20_000),
   });
-  if (!res.ok) throw new Error(`workday ${res.status} for ${c.tenant}/${c.site} jobs (offset ${offset})`);
+  if (!res.ok) throw failure(res, `${c.tenant}/${c.site} jobs (offset ${offset})`);
   return (await res.json()) as ListPage;
 }
 
@@ -106,17 +115,11 @@ async function listAll(c: Config): Promise<{ id: string; item: ListItem }[]> {
     applied = { ...applied, hiringCompany: ids };
   }
   if (applied) first = await fetchPage(c, 0, applied);
-  const pages = Math.max(0, Math.ceil(first.total / PAGE_SIZE) - 1);
   const rest: ListItem[] = [];
-  await mapPool(
-    Array.from({ length: pages }, (_, i) => (i + 1) * PAGE_SIZE),
-    4,
-    async (offset) => {
-      const page = await fetchPage(c, offset, applied);
-      rest.push(...page.jobPostings);
-      await sleep(80);
-    },
-  );
+  for (let offset = PAGE_SIZE; offset < first.total; offset += PAGE_SIZE) {
+    await sleep(WORKDAY_GAP_MS);
+    rest.push(...(await fetchPage(c, offset, applied)).jobPostings);
+  }
 
   const seen = new Set<string>();
   const out: { id: string; item: ListItem }[] = [];
@@ -135,7 +138,7 @@ type Detail = { title: string; location: string | null; postedAt: string | null;
 
 async function fetchDetail(c: Config, externalPath: string): Promise<Detail> {
   const res = await politeFetch(`${apiBase(c)}${externalPath}`, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(20_000) });
-  if (!res.ok) throw new Error(`workday ${res.status} for detail ${externalPath}`);
+  if (!res.ok) throw failure(res, `detail ${externalPath}`);
   const j = (await res.json()) as {
     jobPostingInfo?: {
       title?: string;
@@ -171,14 +174,15 @@ async function fetchWorkday(company: Company, ctx: AdapterContext): Promise<Norm
   const unknown = items.filter(({ id }) => !ctx.known.has(id));
   const targets = unknown.slice(0, ctx.backfill ? 650 : 30);
   const details = new Map<string, Detail>();
-  await mapPool(targets, 4, async ({ id, item }) => {
+  for (const { id, item } of targets) {
+    await sleep(WORKDAY_GAP_MS);
     try {
       details.set(id, await fetchDetail(c, item.externalPath));
-    } catch {
-      // leave unprocessed; retried on the next run
+    } catch (err) {
+      // leave unprocessed, retried on a later run; once the site refuses the bot, stop asking
+      if (err instanceof BotChallengeError) break;
     }
-    await sleep(100);
-  });
+  }
 
   return items.map(({ id, item }): NormalizedJob => {
     const d = details.get(id);

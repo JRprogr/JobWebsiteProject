@@ -1,9 +1,11 @@
+import { BotChallengeError } from "./adapters/http.ts";
 import { detailFor } from "./adapters/index.ts";
+import { WORKDAY_GAP_MS } from "./adapters/workday.ts";
 import { retryDb, sql } from "./db.ts";
 import { extractExperience } from "./experience.ts";
 import { detectLanguage } from "./language.ts";
 import { roleType } from "./roles.ts";
-import { mapPool } from "./pool.ts";
+import { mapPool, sleep } from "./pool.ts";
 import { MAX_DETAIL_CHARS } from "./text.ts";
 import type { Company } from "./types.ts";
 
@@ -109,11 +111,17 @@ export async function fillTexts(company: Company, limit: number): Promise<number
   );
 
   let stored = 0;
-  await mapPool(jobs, FILL_CONCURRENCY, async (job) => {
+  // Workday is asked one listing at a time (lib/adapters/workday.ts); once any source answers with a bot challenge, stop asking
+  const gentle = company.source_type === "workday";
+  let refused = false;
+  await mapPool(jobs, gentle ? 1 : FILL_CONCURRENCY, async (job) => {
+    if (refused) return;
+    if (gentle) await sleep(WORKDAY_GAP_MS);
     let text: string | null;
     try {
       text = await fetcher(company, { external_id: String(job.external_id), url: String(job.url) });
-    } catch {
+    } catch (err) {
+      if (err instanceof BotChallengeError) refused = true;
       return;
     }
     const body = (text ?? "").slice(0, MAX_DETAIL_CHARS);

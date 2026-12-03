@@ -101,7 +101,7 @@
         "f5811cef9cb5011710494e134e0ae55e",
         "f5811cef9cb501d030d457134e0a185f"
       ],
-      "every_hours": 6
+      "every_hours": 20
     },
     "active": true,
     "careers_url": "https://ag.wd3.myworkdayjobs.com/Airbus",
@@ -139,12 +139,12 @@
     "name": "Dawn Aerospace",
     "slug": "dawn-aerospace",
     "classification": "launch",
-    "source_type": "greenhouse",
+    "source_type": "workable",
     "source_config": {
-      "board_token": "dawnaerospace"
+      "account": "dawnaerospace"
     },
     "active": true,
-    "careers_url": "https://job-boards.anz.greenhouse.io/dawnaerospace",
+    "careers_url": "https://apply.workable.com/dawnaerospace/",
     "hq_country": "NL",
     "logo_url": "/logos/dawn-aerospace.png"
   },
@@ -250,7 +250,8 @@
     "source_config": {
       "tenant": "arianegroup",
       "host": "wd3",
-      "site": "EXTERNALALL"
+      "site": "EXTERNALALL",
+      "every_hours": 20
     },
     "active": true,
     "careers_url": "https://arianegroup.wd3.myworkdayjobs.com/de-DE/EXTERNALALL",
@@ -267,7 +268,7 @@
       "host": "wd5",
       "site": "BlueOrigin",
       "default_country": "US",
-      "every_hours": 6
+      "every_hours": 20
     },
     "active": true,
     "careers_url": "https://blueorigin.wd5.myworkdayjobs.com/en-US/BlueOrigin",
@@ -283,7 +284,7 @@
       "tenant": "leonardocompany",
       "host": "wd3",
       "site": "LeonardoCareerSite",
-      "every_hours": 6,
+      "every_hours": 20,
       "exclude_hiring_company_regex": "^Telespazio"
     },
     "active": true,
@@ -301,7 +302,8 @@
       "host": "wd3",
       "site": "Careers",
       "search_text": "Thales Alenia Space",
-      "bullet_match_regex": "^Thales Alenia Space"
+      "bullet_match_regex": "^Thales Alenia Space",
+      "every_hours": 20
     },
     "active": true,
     "careers_url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/jobs?q=thales+alenia+space",
@@ -318,7 +320,7 @@
       "host": "wd5",
       "site": "REC_RTX_Ext_Gateway",
       "exclude_locations_regex": "^(AE|AU|CA|CL|CN|CO|HK|IN|JO|JP|KR|KW|MX|MY|NZ|PH|QA|SA|SG|TW|US|VN|XX)-|Bangalore",
-      "every_hours": 6
+      "every_hours": 20
     },
     "active": true,
     "careers_url": "https://globalhr.wd5.myworkdayjobs.com/de-DE/REC_RTX_Ext_Gateway",
@@ -335,7 +337,7 @@
       "host": "wd1",
       "site": "Vantor",
       "default_country": "US",
-      "every_hours": 6
+      "every_hours": 20
     },
     "active": true,
     "careers_url": "https://maxar.wd1.myworkdayjobs.com/Vantor",
@@ -1618,7 +1620,7 @@
       ],
       "every_hours": 6
     },
-    "active": true,
+    "active": false,
     "logo_url": "/logos/safran.png"
   },
   {
@@ -2077,7 +2079,8 @@
       "tenant": "axiomspace",
       "host": "wd5",
       "site": "External_Career_Site",
-      "default_country": "US"
+      "default_country": "US",
+      "every_hours": 20
     },
     "logo_url": "/logos/axiom-space.png"
   },
@@ -2139,7 +2142,7 @@
       "host": "wd3",
       "site": "LeonardoCareerSite",
       "hiring_company_regex": "^Telespazio",
-      "every_hours": 6
+      "every_hours": 20
     },
     "active": true,
     "careers_url": "https://leonardocompany.wd3.myworkdayjobs.com/en-US/LeonardoCareerSite",
@@ -2528,7 +2531,8 @@
       "tenant": "sierraspace",
       "host": "wd1",
       "site": "Sierra_Space_External_Career_Site",
-      "default_country": "US"
+      "default_country": "US",
+      "every_hours": 20
     },
     "active": true,
     "careers_url": "https://sierraspace.wd1.myworkdayjobs.com/Sierra_Space_External_Career_Site",
@@ -2611,7 +2615,8 @@
       "tenant": "fireflyspace",
       "host": "wd115",
       "site": "Firefly",
-      "default_country": "US"
+      "default_country": "US",
+      "every_hours": 20
     },
     "active": true,
     "careers_url": "https://fireflyspace.wd115.myworkdayjobs.com/Firefly",

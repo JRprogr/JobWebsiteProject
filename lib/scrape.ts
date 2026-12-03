@@ -3,6 +3,7 @@ import { retryDb, sql } from "./db.ts";
 import { extractExperience, type Experience } from "./experience.ts";
 import { detectLanguage } from "./language.ts";
 import { parseLocation } from "./location.ts";
+import { sleep } from "./pool.ts";
 import { roleType } from "./roles.ts";
 import { fillTexts, storesText } from "./texts.ts";
 import { MAX_DETAIL_CHARS } from "./text.ts";
@@ -245,31 +246,37 @@ export async function loadCompanies(slugs: string[]): Promise<Company[]> {
 }
 
 const CONCURRENCY = 4;
+// Workday companies run beside the others in a single lane of their own, one at a time with this pause between two: they share
+// one provider whose Cloudflare began challenging the bot in November 2026. Their seed entries also say every_hours: 20.
+const WORKDAY_PAUSE_MS = 30_000;
 
 // Companies are scraped every DEFAULT_EVERY_HOURS hours unless source_config.every_hours says otherwise (big boards: 6). Every run
 // of the workflow wakes the Neon compute, and the free plan's compute hours ran out in October 2026, so the default is 3 and the
 // cron fires every 3 hours too. A run counts as on time with SLACK_MIN to spare, so a cron that drifts by a few minutes never skips a
 // whole cycle. After a failed, held-back or interrupted run the company is tried again after RETRY_MIN (in practice at the next run
-// of the workflow), whatever its own interval.
+// of the workflow), whatever its own interval; Workday companies are the exception and wait their full interval after any run.
 const DEFAULT_EVERY_HOURS = 3;
 const SLACK_MIN = 10;
 const RETRY_MIN = 50;
 
 type RunOptions = { backfill?: boolean; force?: boolean; fill?: number; budgetMs?: number; onResult?: (result: ScrapeResult) => void };
 
-// Scrapes the companies CONCURRENCY at a time; companies not started before the budget runs out are left for the next run
+// Scrapes the companies CONCURRENCY at a time, plus the Workday lane; companies not started before the budget runs out are left
+// for the next run
 export async function scrapeMany(companies: Company[], { budgetMs = Infinity, onResult, ...opts }: RunOptions = {}) {
   const deadline = Date.now() + budgetMs;
   const results: ScrapeResult[] = [];
-  const queue = [...companies];
-  const worker = async () => {
+  const worker = async (queue: Company[], pauseMs = 0) => {
     for (let company = queue.shift(); company && Date.now() < deadline; company = queue.shift()) {
       const result = await scrapeCompany(company, opts);
       results.push(result);
       onResult?.(result);
+      if (pauseMs > 0 && queue.length > 0) await sleep(pauseMs);
     }
   };
-  await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+  const workday = companies.filter((c) => c.source_type === "workday");
+  const others = companies.filter((c) => c.source_type !== "workday");
+  await Promise.all([worker(workday, WORKDAY_PAUSE_MS), ...Array.from({ length: CONCURRENCY }, () => worker(others))]);
   return { total: companies.length, ran: results.length, deferred: companies.length - results.length, results };
 }
 
@@ -282,7 +289,7 @@ export async function scrapeDue(opts: RunOptions & { budgetMs: number }) {
      where c.active
        and (last.started_at is null
             or last.started_at < now() - interval '1 minute' * (
-                 case when last.status = 'success'
+                 case when last.status = 'success' or c.source_type = 'workday'
                       then greatest(coalesce((c.source_config->>'every_hours')::float8, $3::float8) * 60 - $1::float8, $2::float8)
                       else $2::float8 end))
      order by coalesce(last.started_at, 'epoch'::timestamptz), c.name`,

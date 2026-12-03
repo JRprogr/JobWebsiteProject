@@ -3,13 +3,13 @@ import { sql } from "@/lib/db";
 // What the monitors ask: is the database reachable and has a scrape finished recently? It reveals nothing but those two
 // facts.
 //
-// The workflow's cron fires every three hours, but GitHub does not promise to run a scheduled workflow on time — for this repo the
-// gap between two successful scrapes has ranged from a few minutes up to about 8.5 hours since the schedule went live
-// (measured from the Actions run history, 2026-09-30), not just occasionally but on nearly every run. That is GitHub's own
-// scheduler being best-effort, not a fault in the workflow or the scraper. The threshold below has margin above the worst
-// gap seen so far, so a normal delay does not page anyone; it still catches a schedule that has genuinely stopped (GitHub
-// disables a public repo's scheduled workflows after 60 days without a commit) or a source that is failing outright.
-const STALE_MINUTES = 720;
+// The workflow's cron fires every three hours, but GitHub does not promise to run a scheduled workflow on time, and for this repo
+// it often does not: gaps of up to 8.5 hours in September 2026, and from December 2026 only about one run a day (gaps of 21 to
+// 24 hours, measured from the Actions run history). That is GitHub's own scheduler being best-effort, not a fault in the
+// workflow or the scraper. The threshold (30 hours) has margin above that, so a normal delay does not page anyone; it still
+// catches a schedule that has genuinely stopped (GitHub disables a public repo's scheduled workflows after 60 days without a
+// commit) or a scraper that is failing outright.
+const STALE_MINUTES = 1800;
 
 export async function GET() {
   try {

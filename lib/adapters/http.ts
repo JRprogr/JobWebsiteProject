@@ -25,6 +25,11 @@ function waitMs(res: Response, attempt: number): number {
   return Math.min(Number.isFinite(seconds) && seconds > 0 ? seconds * 1000 : attempt * 3_000, MAX_WAIT_MS);
 }
 
+// Cloudflare marks a "prove you are a browser" page with this header. It is a refusal, not a blip: asking again changes nothing,
+// so it is never retried (and never worked around, see CLAUDE.md on bot walls).
+export const isBotChallenge = (res: Response) => res.headers.get("cf-mitigated") === "challenge";
+export class BotChallengeError extends Error {}
+
 // fetch() for every adapter: identifies the bot and retries rate limits and 5xx blips with a pause (Retry-After when given).
 // The caller's abort signal keeps counting across attempts, so a slow source still ends at the caller's own timeout.
 export async function politeFetch(url: string, init: RequestInit = {}): Promise<Response> {
@@ -43,7 +48,7 @@ export async function politeFetch(url: string, init: RequestInit = {}): Promise<
       await sleep(attempt * 2_000); // dropped connection
       continue;
     }
-    if (!RETRY_STATUS.has(res.status) || attempt === ATTEMPTS) return res;
+    if (!RETRY_STATUS.has(res.status) || isBotChallenge(res) || attempt === ATTEMPTS) return res;
     await res.body?.cancel();
     await sleep(waitMs(res, attempt));
   }
